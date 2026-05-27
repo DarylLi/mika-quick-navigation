@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import ReactMarkdown from 'react-markdown';
-import { Home, Cpu, TestTube, Code, Palette, Server, Briefcase, FileText, Wrench, Video, Globe, Menu, Search, Star, Bell, BookOpen, LogIn, ChevronDown, X, ExternalLink } from 'lucide-react';
+import { Home, Cpu, TestTube, Code, Palette, Server, Briefcase, FileText, Wrench, Video, Globe, Search, Star, Bell, BookOpen, ChevronDown, X, ExternalLink } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 // 导入工具数据
 import toolsData from './tools.json';
@@ -20,27 +20,6 @@ interface Category {
   subCategories: string[];
 }
 
-interface Tool {
-  id: number;
-  parent_category: number;
-  parent_category_name: string;
-  sub_category: number | null;
-  sub_category_name: string | null;
-  name: string;
-  description: string;
-  desc_md: string;
-  url: string;
-  icon: string;
-  logo: string;
-  tags: string;
-  order: number;
-  is_active: boolean;
-  views: number;
-  likes_count: number;
-  created_at: string;
-  updated_at: string;
-}
-
 // 用于显示的工具格式
 interface DisplayTool {
   name: string;
@@ -52,6 +31,23 @@ interface DisplayTool {
   icon?: string;
   parent_category?: string;
   sub_category?: string | null;
+}
+
+interface ThreeJsProject {
+  id: string;
+  name: string;
+  nameZh: string;
+  description: string;
+  descriptionZh: string;
+  tags: string[];
+  github: string;
+  demo: string;
+  stars: number;
+  difficulty: string;
+  featured: boolean;
+  image: string;
+  license: string | null;
+  lastUpdated: string;
 }
 
 // 生成随机颜色的辅助函数
@@ -81,6 +77,22 @@ export default function MikaNavigation() {
   const [searchKeyword, setSearchKeyword] = useState<string>('');
   const [searchResults, setSearchResults] = useState<DisplayTool[]>([]);
   const [isSearching, setIsSearching] = useState<boolean>(false);
+
+  const threeJsProjectPages = React.useMemo(() => ([
+    { label: '第 1 页', url: new URL('./three1.json', import.meta.url).toString() },
+    { label: '第 2 页', url: new URL('./three2.json', import.meta.url).toString() },
+    { label: '第 3 页', url: new URL('./three3.json', import.meta.url).toString() },
+  ]), []);
+
+  const [threeJsPageIndex, setThreeJsPageIndex] = useState<number>(0);
+  const [threeJsProjects, setThreeJsProjects] = useState<ThreeJsProject[]>([]);
+  const [threeJsLoading, setThreeJsLoading] = useState<boolean>(false);
+  const [threeJsError, setThreeJsError] = useState<string>('');
+  const [threeJsKeyword, setThreeJsKeyword] = useState<string>('');
+  const [threeJsVisibleCount, setThreeJsVisibleCount] = useState<number>(24);
+  const threeJsSentinelRef = useRef<HTMLDivElement | null>(null);
+  const mainScrollRef = useRef<HTMLDivElement | null>(null);
+
   const hotTools: DisplayTool[] = React.useMemo(() => {
     const hotToolIds = [255, 254, 409, 322, 21, 434, 411, 447, 413, 419, 194, 34];
 
@@ -152,6 +164,11 @@ export default function MikaNavigation() {
       icon: Globe,
       color: 'from-emerald-500 to-green-500',
       subCategories: ['大模型云平台', '副业项目', '网盘资源', '学习资源', '便民查询', '休闲娱乐']
+    },
+    '3D项目': {
+      icon: Palette,
+      color: 'from-cyan-500 to-blue-500',
+      subCategories: ['Three.js项目']
     }
   };
 
@@ -214,6 +231,81 @@ export default function MikaNavigation() {
     }
     loadThreeComponent();
   }, []);
+
+  useEffect(() => {
+    if (activeCategory !== '3D项目') return;
+
+    const controller = new AbortController();
+    const run = async () => {
+      try {
+        setThreeJsLoading(true);
+        setThreeJsError('');
+        const page = threeJsProjectPages[threeJsPageIndex];
+        const res = await fetch(page.url, { signal: controller.signal });
+        if (!res.ok) {
+          throw new Error(`加载失败: ${res.status}`);
+        }
+        const json = await res.json();
+        if (!Array.isArray(json)) {
+          throw new Error('数据格式不正确');
+        }
+        setThreeJsProjects(json as ThreeJsProject[]);
+      } catch (e: any) {
+        if (e?.name === 'AbortError') return;
+        setThreeJsProjects([]);
+        setThreeJsError(e?.message || '加载失败');
+      } finally {
+        setThreeJsLoading(false);
+      }
+    };
+    run();
+
+    return () => {
+      controller.abort();
+    };
+  }, [activeCategory, threeJsPageIndex, threeJsProjectPages]);
+
+  const threeJsFilteredProjects = React.useMemo(() => {
+    const kw = threeJsKeyword.trim().toLowerCase();
+    if (!kw) return threeJsProjects;
+    return threeJsProjects.filter((p) => {
+      const hay = `${p.name} ${p.nameZh} ${p.description} ${p.descriptionZh} ${(p.tags || []).join(' ')}`.toLowerCase();
+      return hay.includes(kw);
+    });
+  }, [threeJsKeyword, threeJsProjects]);
+
+  useEffect(() => {
+    if (activeCategory !== '3D项目') return;
+    setThreeJsVisibleCount(24);
+  }, [activeCategory, threeJsPageIndex, threeJsKeyword]);
+
+  const loadMoreThreeJs = React.useCallback(() => {
+    setThreeJsVisibleCount((prev) => {
+      const next = Math.min(prev + 24, threeJsFilteredProjects.length);
+      return next;
+    });
+  }, [threeJsFilteredProjects.length]);
+
+  useEffect(() => {
+    if (activeCategory !== '3D项目') return;
+    if (threeJsLoading) return;
+    if (!mainScrollRef.current) return;
+    if (!threeJsSentinelRef.current) return;
+    if (threeJsVisibleCount >= threeJsFilteredProjects.length) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (entry?.isIntersecting) {
+          loadMoreThreeJs();
+        }
+      },
+      { root: mainScrollRef.current, rootMargin: '300px' }
+    );
+
+    observer.observe(threeJsSentinelRef.current);
+    return () => observer.disconnect();
+  }, [activeCategory, threeJsFilteredProjects.length, threeJsLoading, threeJsVisibleCount, loadMoreThreeJs]);
 
   // 搜索处理函数
   const handleSearch = () => {
@@ -350,6 +442,9 @@ export default function MikaNavigation() {
                   onClick={() => {
                     setActiveCategory(name);
                     setActiveSubCategory(data.subCategories[0]);
+                    setSearchKeyword('');
+                    setSearchResults([]);
+                    setIsSearching(false);
                   }}
                   className={`w-full flex items-center space-x-2 px-3 py-2 rounded-lg transition-all ${isActive
                     ? 'bg-blue-500 text-white shadow-md'
@@ -449,7 +544,7 @@ export default function MikaNavigation() {
           <div className="top-content search-content bg-gradient-to-b from-purple-500 to-purple-600 px-6 py-12">
             <div className="max-w-4xl mx-auto">
               <h1 className="text-header text-white text-3xl font-bold text-center mb-8">
-                工具搜索
+                Searching
               </h1>
               <div className="flex items-center bg-white rounded-full shadow-2xl overflow-hidden">
                 <select className="px-6 py-4 bg-transparent border-none outline-none text-gray-700 font-medium">
@@ -484,7 +579,7 @@ export default function MikaNavigation() {
           </div>
         </div>
         {/* 内容区域 */}
-        <div className="flex-1 overflow-y-auto bg-gray-50 mt-5">
+        <div ref={mainScrollRef} className="flex-1 overflow-y-auto bg-gray-50 mt-5">
           <div className="max-w-7xl mx-auto p-6">
             {/* 标题 */}
             {activeSubCategory === 'hotTools' ? <div className="text-md font-semibold pb-5 text-red-500  font-bold"><span className="text-2xl">🔥</span> 热门推荐！！</div> : <div className="mb-6">
@@ -551,6 +646,137 @@ export default function MikaNavigation() {
                     </div>
                   </div>
                 ))}
+              </div>
+            ) : activeCategory === '3D项目' ? (
+              <div>
+                <div className="bg-white rounded-xl border border-gray-200 p-5 mb-5">
+                  <div className="flex items-center justify-between gap-4">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      {threeJsProjectPages.map((p, idx) => (
+                        <button
+                          key={p.label}
+                          className={`px-3 py-1.5 rounded-lg text-sm font-medium transition ${threeJsPageIndex === idx ? 'bg-blue-600 text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'}`}
+                          onClick={() => {
+                            setThreeJsPageIndex(idx);
+                            setThreeJsVisibleCount(24);
+                          }}
+                        >
+                          {p.label}
+                        </button>
+                      ))}
+                    </div>
+                    <input
+                      value={threeJsKeyword}
+                      onChange={(e) => {
+                        setThreeJsKeyword(e.target.value);
+                        setThreeJsVisibleCount(24);
+                      }}
+                      placeholder="搜索 Three.js 项目..."
+                      className="w-72 max-w-full px-4 py-2 border border-gray-200 rounded-lg outline-none focus:border-blue-400"
+                    />
+                  </div>
+                  <div className="mt-3 text-sm text-gray-600">
+                    {threeJsLoading ? '加载中...' : threeJsError ? `加载失败：${threeJsError}` : `共 ${threeJsFilteredProjects.length} 条`}
+                  </div>
+                </div>
+
+                {threeJsLoading ? (
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+                    {Array.from({ length: 8 }).map((_, index) => (
+                      <div key={index} className="bg-white rounded-xl border border-gray-200 p-5 animate-pulse">
+                        <div className="h-28 bg-gray-200 rounded-lg mb-4"></div>
+                        <div className="h-4 bg-gray-200 rounded w-3/4 mb-2"></div>
+                        <div className="h-4 bg-gray-200 rounded w-1/2"></div>
+                      </div>
+                    ))}
+                  </div>
+                ) : threeJsError ? (
+                  <div className="bg-white rounded-xl border-2 border-dashed border-gray-300 p-12 text-center">
+                    <h3 className="text-xl font-semibold text-gray-700 mb-2">加载失败</h3>
+                    <p className="text-gray-500">{threeJsError}</p>
+                  </div>
+                ) : threeJsFilteredProjects.length > 0 ? (
+                  <div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+                      {threeJsFilteredProjects.slice(0, threeJsVisibleCount).map((p) => (
+                      <div key={p.id} className="bg-white rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-xl transition-all overflow-hidden">
+                        <div className="h-32 bg-gray-100 overflow-hidden">
+                          {p.image ? (
+                            <img src={p.image} alt={p.name} className="w-full h-full object-cover" />
+                          ) : null}
+                        </div>
+                        <div className="p-5">
+                          <div className="flex items-start justify-between gap-3 mb-2">
+                            <div className="min-w-0">
+                              <h3 className="font-bold text-gray-800 truncate">{p.nameZh || p.name}</h3>
+                              <div className="text-xs text-gray-500 truncate">{p.name}</div>
+                            </div>
+                            <div className="text-xs bg-yellow-50 text-yellow-700 px-2 py-1 rounded whitespace-nowrap">
+                              ⭐ {p.stars}
+                            </div>
+                          </div>
+
+                          <p className="text-sm text-gray-600 mb-3 line-clamp-2 leading-relaxed">
+                            {p.descriptionZh || p.description}
+                          </p>
+
+                          <div className="flex flex-wrap gap-1 mb-3">
+                            {(p.tags || []).slice(0, 6).map((t) => (
+                              <span key={t} className="text-xs bg-blue-50 text-blue-600 px-2 py-0.5 rounded">
+                                {t}
+                              </span>
+                            ))}
+                            {p.featured ? (
+                              <span className="text-xs bg-red-50 text-red-600 px-2 py-0.5 rounded">精选</span>
+                            ) : null}
+                            {p.difficulty ? (
+                              <span className="text-xs bg-gray-100 text-gray-700 px-2 py-0.5 rounded">{p.difficulty}</span>
+                            ) : null}
+                          </div>
+
+                          <div className="flex items-center justify-between text-sm">
+                            <a
+                              href={p.github}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="text-blue-600 hover:text-blue-700 font-medium transition"
+                            >
+                              仓库地址
+                            </a>
+                            <a
+                              href={p.demo}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="text-gray-600 hover:text-gray-800 font-medium transition"
+                            >
+                              演示地址
+                            </a>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                    </div>
+
+                    <div className="py-8 flex items-center justify-center">
+                      {threeJsVisibleCount < threeJsFilteredProjects.length ? (
+                        <button
+                          className="bg-gray-100 hover:bg-gray-200 text-gray-700 px-5 py-2 rounded-lg font-medium transition"
+                          onClick={loadMoreThreeJs}
+                        >
+                          加载更多
+                        </button>
+                      ) : (
+                        <div className="text-sm text-gray-500">已经到底了</div>
+                      )}
+                    </div>
+                    <div ref={threeJsSentinelRef} />
+                  </div>
+                ) : (
+                  <div className="bg-white rounded-xl border-2 border-dashed border-gray-300 p-12 text-center">
+                    <h3 className="text-xl font-semibold text-gray-700 mb-2">未找到相关项目</h3>
+                    <p className="text-gray-500">请尝试其他关键词</p>
+                  </div>
+                )}
               </div>
             ) : isSearching ? searchResults.length > 0 ? (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">

@@ -135,12 +135,11 @@ code {
 
   .text-header {
     background-clip: text;
-    --tw-gradient-to: #c084fc var(--tw-gradient-to-position);
-    --tw-gradient-from: #818cf8 var(--tw-gradient-from-position);
-    --tw-gradient-stops: var(--tw-gradient-from), #ffebf4 var(--tw-gradient-via-position), var(--tw-gradient-to);
-    color: transparent;
-    font-size: 32px;
+    color: #181313;
+    font-size: 72px;
     background-image: linear-gradient(to right, var(--tw-gradient-stops));
+    font-family: 'Fredoka One', sans-serif;
+    text-shadow: 0.25rem -0.25rem rgba(255, 0, 255, 0.75), -0.25rem -0.25rem rgba(0, 255, 255, 0.75), 0 0.5rem rgba(255, 255, 0, 0.75);
   }
 
   .mk-side-bar {
@@ -234,6 +233,14 @@ code {
   0% {
     background-position: 50px 50px;
   }
+}
+
+@font-face {
+  font-family: 'Fredoka One';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('https://fonts.gstatic.com/s/fredokaone/v15/k3kUo8kEI-tA1RRcTZGmTlHGCaen8wf-.woff2') format('woff2');
 }
 
 /* Main styles */
