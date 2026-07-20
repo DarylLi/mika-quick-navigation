@@ -1,0 +1,250 @@
+[
+  {
+    "id": "json-formatter",
+    "name": "JSON Formatter",
+    "category": "format",
+    "pinned": true
+  },
+  {
+    "id": "json-diff",
+    "name": "JSON Diff",
+    "category": "format"
+  },
+  {
+    "id": "yaml-formatter",
+    "name": "YAML Formatter",
+    "category": "format"
+  },
+  {
+    "id": "xml-formatter",
+    "name": "XML Formatter",
+    "category": "format"
+  },
+  {
+    "id": "sql-formatter",
+    "name": "SQL Formatter",
+    "category": "format"
+  },
+  {
+    "id": "css-formatter",
+    "name": "CSS Formatter",
+    "category": "format"
+  },
+  {
+    "id": "html-minifier",
+    "name": "HTML Minifier",
+    "category": "format"
+  },
+  {
+    "id": "js-beautifier",
+    "name": "JS Beautifier",
+    "category": "format"
+  },
+  {
+    "id": "markdown-editor",
+    "name": "Markdown Editor",
+    "category": "text",
+    "pinned": true
+  },
+  {
+    "id": "diff-checker",
+    "name": "Text Diff Checker",
+    "category": "text"
+  },
+  {
+    "id": "word-counter",
+    "name": "Word Counter",
+    "category": "text"
+  },
+  {
+    "id": "lorem-ipsum",
+    "name": "Lorem Ipsum Generator",
+    "category": "text"
+  },
+  {
+    "id": "case-converter",
+    "name": "Case Converter",
+    "category": "text"
+  },
+  {
+    "id": "regex-tester",
+    "name": "Regex Tester",
+    "category": "text",
+    "pinned": true
+  },
+  {
+    "id": "base64-encode",
+    "name": "Base64 Encoder/Decoder",
+    "category": "encode",
+    "pinned": true
+  },
+  {
+    "id": "url-encode",
+    "name": "URL Encoder/Decoder",
+    "category": "encode"
+  },
+  {
+    "id": "jwt-decoder",
+    "name": "JWT Decoder",
+    "category": "encode",
+    "pinned": true
+  },
+  {
+    "id": "html-entity",
+    "name": "HTML Entity Encoder",
+    "category": "encode"
+  },
+  {
+    "id": "hash-generator",
+    "name": "Hash Generator (MD5/SHA)",
+    "category": "generate"
+  },
+  {
+    "id": "uuid-generator",
+    "name": "UUID Generator",
+    "category": "generate"
+  },
+  {
+    "id": "password-generator",
+    "name": "Password Generator",
+    "category": "generate"
+  },
+  {
+    "id": "qrcode-generator",
+    "name": "QR Code Generator",
+    "category": "generate",
+    "pinned": true
+  },
+  {
+    "id": "favicon-generator",
+    "name": "Favicon Generator",
+    "category": "generate"
+  },
+  {
+    "id": "gitignore-generator",
+    "name": ".gitignore Generator",
+    "category": "generate"
+  },
+  {
+    "id": "cron-parser",
+    "name": "Cron Expression Parser",
+    "category": "generate"
+  },
+  {
+    "id": "timestamp-converter",
+    "name": "Timestamp Converter",
+    "category": "convert",
+    "pinned": true
+  },
+  {
+    "id": "unit-converter",
+    "name": "Unit Converter",
+    "category": "convert"
+  },
+  {
+    "id": "color-converter",
+    "name": "Color Converter (HEX/RGB/HSL)",
+    "category": "convert"
+  },
+  {
+    "id": "image-to-base64",
+    "name": "Image to Base64",
+    "category": "convert"
+  },
+  {
+    "id": "svg-optimizer",
+    "name": "SVG Optimizer",
+    "category": "convert"
+  },
+  {
+    "id": "csv-to-json",
+    "name": "CSV to JSON",
+    "category": "convert"
+  },
+  {
+    "id": "markdown-to-html",
+    "name": "Markdown to HTML",
+    "category": "convert"
+  },
+  {
+    "id": "color-picker",
+    "name": "Color Picker",
+    "category": "design",
+    "pinned": true
+  },
+  {
+    "id": "gradient-generator",
+    "name": "CSS Gradient Generator",
+    "category": "design"
+  },
+  {
+    "id": "shadow-generator",
+    "name": "CSS Box Shadow Generator",
+    "category": "design"
+  },
+  {
+    "id": "palette-generator",
+    "name": "Color Palette Generator",
+    "category": "design"
+  },
+  {
+    "id": "contrast-checker",
+    "name": "Contrast Checker",
+    "category": "design"
+  },
+  {
+    "id": "ascii-art",
+    "name": "ASCII Art Generator",
+    "category": "design"
+  },
+  {
+    "id": "ip-lookup",
+    "name": "IP Address Lookup",
+    "category": "network"
+  },
+  {
+    "id": "dns-lookup",
+    "name": "DNS Lookup",
+    "category": "network"
+  },
+  {
+    "id": "http-status",
+    "name": "HTTP Status Code Reference",
+    "category": "network"
+  },
+  {
+    "id": "user-agent-parser",
+    "name": "User Agent Parser",
+    "category": "network"
+  },
+  {
+    "id": "cors-tester",
+    "name": "CORS Tester",
+    "category": "network"
+  },
+  {
+    "id": "websocket-tester",
+    "name": "WebSocket Tester",
+    "category": "network"
+  },
+  {
+    "id": "bvh-to-vmd",
+    "name": "BVH to VMD Converter",
+    "category": "3d"
+  },
+  {
+    "id": "mmd-material-preview",
+    "name": "MMD Material Preview",
+    "category": "3d"
+  },
+  {
+    "id": "gltf-inspector",
+    "name": "glTF Model Inspector",
+    "category": "3d"
+  },
+  {
+    "id": "threejs-shader-playground",
+    "name": "Three.js Shader Playground",
+    "category": "3d"
+  }
+]

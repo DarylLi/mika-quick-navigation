@@ -50,6 +50,10 @@ interface ThreeJsProject {
   lastUpdated: string;
 }
 
+type MikaNavigationProps = {
+  onEnterToolsCity?: () => void;
+}
+
 // 生成随机颜色的辅助函数
 const getRandomColor = () => {
   const colors = [
@@ -60,7 +64,7 @@ const getRandomColor = () => {
   return colors[Math.floor(Math.random() * colors.length)];
 };
 
-export default function MikaNavigation() {
+export default function MikaNavigation(props: MikaNavigationProps) {
   const [activeCategory, setActiveCategory] = useState<string>('开发工具');
   const [activeSubCategory, setActiveSubCategory] = useState<string>('开发IDE');
   const [sidebarOpen, setSidebarOpen] = useState<boolean>(true);
@@ -92,6 +96,14 @@ export default function MikaNavigation() {
   const [threeJsVisibleCount, setThreeJsVisibleCount] = useState<number>(24);
   const threeJsSentinelRef = useRef<HTMLDivElement | null>(null);
   const mainScrollRef = useRef<HTMLDivElement | null>(null);
+
+  const enterToolsCity = () => {
+    if (props.onEnterToolsCity) {
+      props.onEnterToolsCity();
+      return;
+    }
+    window.location.hash = '#/tools-city';
+  };
 
   const hotTools: DisplayTool[] = React.useMemo(() => {
     const hotToolIds = [255, 254, 409, 322, 21, 434, 411, 447, 413, 419, 194, 34];
@@ -498,28 +510,38 @@ export default function MikaNavigation() {
                 </div>
               </div>
 
-              <div className="flex items-center space-x-6 text-sm" style={{ 'display': 'none' }}>
-                <a href="#" className="flex items-center space-x-1 hover:text-purple-200 transition">
-                  <Home size={16} />
-                  <span>首页</span>
-                </a>
-                <a href="#" className="flex items-center space-x-1 hover:text-purple-200 transition">
-                  <Bell size={16} />
-                  <span>最新上架</span>
-                </a>
-                <a href="#" className="flex items-center space-x-1 hover:text-purple-200 transition">
-                  <Star size={16} />
-                  <span>喜爱收藏</span>
-                </a>
-                <a href="#" className="flex items-center space-x-1 hover:text-purple-200 transition">
-                  <span>我的导航</span>
-                </a>
-                <a href="#" className="flex items-center space-x-1 hover:text-purple-200 transition">
-                  <BookOpen size={16} />
-                  <span>免费教程</span>
-                </a>
-                <button className="hover:text-purple-200 transition">收录申请</button>
-                <button className="hover:text-purple-200 transition">联系我</button>
+              <div className="flex items-center gap-3">
+                <button
+                  onClick={enterToolsCity}
+                  className="flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-400 via-purple-500 to-pink-500 text-white font-extrabold shadow-lg hover:shadow-xl hover:brightness-110 active:brightness-95 transition"
+                >
+                  <Globe size={16} />
+                  <span className="tracking-wide">TOOLS CITY</span>
+                  <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-black/25">入口</span>
+                </button>
+                <div className="flex items-center space-x-6 text-sm" style={{ 'display': 'none' }}>
+                  <a href="#" className="flex items-center space-x-1 hover:text-purple-200 transition">
+                    <Home size={16} />
+                    <span>首页</span>
+                  </a>
+                  <a href="#" className="flex items-center space-x-1 hover:text-purple-200 transition">
+                    <Bell size={16} />
+                    <span>最新上架</span>
+                  </a>
+                  <a href="#" className="flex items-center space-x-1 hover:text-purple-200 transition">
+                    <Star size={16} />
+                    <span>喜爱收藏</span>
+                  </a>
+                  <a href="#" className="flex items-center space-x-1 hover:text-purple-200 transition">
+                    <span>我的导航</span>
+                  </a>
+                  <a href="#" className="flex items-center space-x-1 hover:text-purple-200 transition">
+                    <BookOpen size={16} />
+                    <span>免费教程</span>
+                  </a>
+                  <button className="hover:text-purple-200 transition">收录申请</button>
+                  <button className="hover:text-purple-200 transition">联系我</button>
+                </div>
               </div>
               {/*
             <button className="flex items-center space-x-1 bg-white/20 hover:bg-white/30 px-4 py-1.5 rounded-lg transition">
