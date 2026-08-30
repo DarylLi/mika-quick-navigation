@@ -9359,5 +9359,25 @@
     "created_at": "2026-02-03T10:30:00+08:00",
     "updated_at": "2026-02-03T10:30:00+08:00",
     "desc_md": "### Zed\n\n- **开发商**：Zed Industries\n- **简介**：Zed 是一款极速的代码编辑器，由 Atom 和 Tree-sitter 的作者共同开发。它使用 Rust 语言从零开始构建，旨在最大限度地利用现代多核 CPU 和 GPU，提供极其流畅的编程体验。\n- **主要特性**：\n  - **极致性能**：极快的启动速度和零延迟的输入反馈。\n  - **GPU 渲染**：利用 GPU 加速界面渲染，确保流畅度。\n  - **内置 AI**：支持集成 OpenAI 和 Anthropic 的模型。\n  - **协作开发**：内置强大的多人协作功能。\n- **适用人群**：追求极致速度、习惯极简风格的开发者\n- [官网链接](https://zed.dev/)\n"
+  },
+  {
+    "id": 462,
+    "parent_category": 15,
+    "parent_category_name": "测试工具",
+    "sub_category": 16,
+    "sub_category_name": "自动化测试",
+    "name": "Agent QA",
+    "description": "面向 Web、移动端和桌面应用的 AI 测试代理，可根据自然语言目标执行端到端 QA 流程，并生成可复核的测试报告。",
+    "url": "https://github.com/vostride/agent-qa",
+    "icon": "https://github.com/vostride.png",
+    "logo": "https://github.com/vostride.png",
+    "tags": "AI测试,自动化测试,端到端测试,测试报告",
+    "order": 0,
+    "is_active": true,
+    "views": 0,
+    "likes_count": 0,
+    "created_at": "2026-08-30T00:00:00+05:30",
+    "updated_at": "2026-08-30T00:00:00+05:30",
+    "desc_md": "### Agent QA\n\n- **开发商**：Vostride\n- **简介**：Agent QA 是面向 Web、移动端和桌面应用的 AI 测试代理。用户可用自然语言描述测试目标，由代理执行端到端 QA 流程并生成包含步骤、截图和结果的报告。\n- **主要特性**：\n  - 支持 Web、移动端和桌面应用测试\n  - 使用自然语言定义测试目标\n  - 生成可复核的测试步骤、截图和结果\n  - 支持配置不同的 AI 模型与设备提供商\n- **许可证**：源码采用 FSL-1.1-ALv2；每个版本发布两年后转换为 Apache-2.0\n- **费用说明**：Agent QA 在许可证允许范围内不收取软件使用费；配置的模型、浏览器或设备提供商可能另行收费\n- [GitHub 仓库](https://github.com/vostride/agent-qa)\n"
   }
 ]
